@@ -18,7 +18,6 @@
 }
 
 body {
-    min-width: 340px;
     min-height: 100vh;
     margin: 0;
     padding: 48px 28px 30px;
@@ -603,6 +602,7 @@ footer span {
 
 .sr-only {
     position: absolute;
+    left: 0;
     width: 1px;
     height: 1px;
     padding: 0;
@@ -661,6 +661,7 @@ footer span {
 
     .format-control select {
         width: 100%;
+        min-width: 0;
     }
 
     .toolbar-actions {
@@ -677,6 +678,12 @@ footer span {
         align-items: flex-start;
         flex-direction: column;
         gap: 6px;
+    }
+}
+
+@media (max-width: 340px) {
+    .toolbar-actions {
+        grid-template-columns: 1fr;
     }
 }
 
