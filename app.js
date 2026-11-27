@@ -37,6 +37,7 @@
         const incoming = Array.from(fileList);
         const invalid = incoming.filter((file) => !file.name.toLowerCase().endsWith(".pdf"));
         const pdfs = incoming.filter((file) => file.name.toLowerCase().endsWith(".pdf"));
+        let addedCount = 0;
 
         for (const file of pdfs) {
             const duplicate = records.some((record) =>
@@ -45,6 +46,7 @@
                 record.file.lastModified === file.lastModified
             );
             if (!duplicate) {
+                addedCount += 1;
                 records.push({
                     id: nextId++,
                     file,
@@ -70,6 +72,10 @@
             setStatus("No PDF files were added.", "error");
         } else if (records.length) {
             setStatus(`${records.length} PDF${records.length === 1 ? "" : "s"} ready to read.`);
+        }
+
+        if (addedCount) {
+            void processFiles();
         }
     }
 
@@ -164,22 +170,25 @@
             revision: revision.trim(),
             title: title.trim()
         };
-        let ordered;
-        switch (formatSelect.value) {
-            case "2":
-                ordered = [parts.number, parts.title, parts.revision];
-                break;
-            case "3":
-                ordered = [parts.revision, parts.number, parts.title];
-                break;
-            default:
-                ordered = [parts.number, parts.revision, parts.title];
+        let stem;
+        if (formatSelect.value === "1") {
+            const drawingPrefix = [parts.number, parts.revision]
+                .filter(Boolean)
+                .map((part) => safeStem(part))
+                .filter(Boolean)
+                .join("_");
+            const drawingTitle = safeStem(parts.title);
+            stem = [drawingPrefix, drawingTitle].filter(Boolean).join(" ");
+        } else {
+            const ordered = formatSelect.value === "2"
+                ? [parts.number, parts.title, parts.revision]
+                : [parts.revision, parts.number, parts.title];
+            stem = ordered
+                .filter(Boolean)
+                .map((part) => safeStem(part))
+                .filter(Boolean)
+                .join("_");
         }
-        const stem = ordered
-            .filter(Boolean)
-            .map((part) => safeStem(part))
-            .filter(Boolean)
-            .join("_");
         return `${stem || "drawing"}.pdf`;
     }
 
