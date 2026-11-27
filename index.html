@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6f8">
+    <title>Drawing File Renamer</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+    <main class="app">
+        <header class="page-header">
+            <div class="brand-mark" aria-hidden="true">DR</div>
+            <div>
+                <p class="eyebrow">DRAWING DOCUMENTS</p>
+                <h1>PDF drawing renamer</h1>
+                <p class="subtitle">Read title blocks, review the details, and download a neatly named ZIP.</p>
+            </div>
+        </header>
+
+        <section class="upload-card" aria-labelledby="upload-heading">
+            <div id="dropZone" class="drop-zone">
+                <div class="upload-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+                </div>
+                <div class="drop-copy">
+                    <h2 id="upload-heading">Add your drawing PDFs</h2>
+                    <p>Drag and drop files here, or <label for="pdfFiles" class="browse-link" tabindex="0">browse files</label></p>
+                    <span class="hint">PDF files only · Files are processed in your browser</span>
+                </div>
+                <input type="file" id="pdfFiles" multiple accept=".pdf,application/pdf" aria-label="Choose PDF files">
+            </div>
+
+            <div class="toolbar">
+                <div class="format-control">
+                    <label for="filenameFormat">Filename order</label>
+                    <select id="filenameFormat">
+                        <option value="1">Drawing number · Revision · Title</option>
+                        <option value="2">Drawing number · Title · Revision</option>
+                        <option value="3">Revision · Drawing number · Title</option>
+                    </select>
+                </div>
+                <div class="toolbar-actions">
+                    <button id="processBtn" class="button button-secondary" type="button" disabled>
+                        <span class="button-icon" aria-hidden="true">✦</span> Read title blocks
+                    </button>
+                    <button id="downloadZip" class="button button-primary" type="button" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
+                        Download ZIP
+                    </button>
+                </div>
+            </div>
+            <div id="status" class="status" role="status" aria-live="polite">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="statusText">Add PDF files to get started.</span>
+            </div>
+        </section>
+
+        <section class="results-section" aria-labelledby="results-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">REVIEW &amp; EDIT</p>
+                    <h2 id="results-heading">Drawing details <span id="fileCount" class="count-badge">0</span></h2>
+                </div>
+                <p class="edit-hint">Click any suggested value or filename to edit it.</p>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">PDF file</th>
+                            <th scope="col">Drawing number</th>
+                            <th scope="col">Revision</th>
+                            <th scope="col">Drawing title</th>
+                            <th scope="col">Confidence</th>
+                            <th scope="col">Suggested filename</th>
+                            <th scope="col"><span class="sr-only">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="results">
+                        <tr class="empty-row">
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    <span class="empty-icon" aria-hidden="true">PDF</span>
+                                    <strong>Your drawing list is empty</strong>
+                                    <span>Upload one or more PDFs to begin.</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="privacy-note">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+                Your PDFs stay on this device. Review all extracted details before downloading.
+            </p>
+        </section>
+        <footer>Drawing File Renamer <span>·</span> Batch review made simple</footer>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
